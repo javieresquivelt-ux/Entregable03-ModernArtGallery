@@ -1,0 +1,140 @@
+@use '../abstracts' as a;
+
+//Footer
+.footer {
+  background-color: a.$ablack;
+  color: a.$white;
+  padding: 48px 20px;
+
+  //Vista Móvil (por defecto)
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+  }
+
+  &__logo {
+    text-decoration: none;
+    display: inline-block;
+
+    .heading-s {
+      color: a.$white;
+      margin: 0;
+      line-height: 1;
+    }
+  }
+
+  &__text {
+    color: a.$white;
+    margin: 0;
+  }
+
+  &__social {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  &__social-link {
+    display: block;
+    line-height: 0;
+    transition: transform 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
+
+    //Efecto hover
+    &:hover {
+      transform: translateY(-3px);
+      // Effecto ligera elevación y cambio de color a dorado (filtro aproximado para #D5966C)
+      filter: invert(66%) sepia(15%) saturate(1637%) hue-rotate(344deg) brightness(97%) contrast(93%);
+    }
+  }
+
+  &__social-icon {
+    width: 20px;
+    height: auto;
+  }
+
+  //Tablet (768px)
+  @include a.breakpoint(tablet) {
+    padding: 56px 20px;
+
+    &__container {
+      flex-direction: row;
+      justify-content: flex-start; //Cambiamos para controlar mejor los márgenes
+      align-items: flex-start;
+    }
+
+    &__logo {
+      margin-right: 40px; //Reducido para acercar el texto a la izquierda
+
+      .heading-s {
+        font-size: 1.8rem; //Reducción de fuente del título
+      }
+    }
+
+    &__text {
+      max-width: 260px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-right: auto; //Empuja las redes sociales hacia la derecha
+    }
+
+    &__social {
+      justify-content: flex-end;
+      align-self: top-center; //Iconos arriba-centro
+    }
+  }
+
+  //Desktop (1200px)
+  @include a.breakpoint(desktop) {
+    padding: 60px;
+
+    &__logo {
+      margin-right: 140px; //Mayor separación en desktop
+
+      .heading-s {
+        font-size: 2.2rem; //Logo un poco más grande
+      }
+    }
+
+    &__text {
+      max-width: 430px;
+      font-size: 1.125rem;
+    }
+  }
+
+  //Desktop XL (1400px)
+  @include a.breakpoint(desktop-xl) {
+    padding: 80px 0;
+  }
+
+  //Modificador de Tema Claro (Página Location)
+  &--light {
+    background-color: a.$gold;
+
+    .heading-s {
+      color: a.$ablack;
+    }
+
+    .footer__text {
+      color: a.$ablack;
+    }
+
+    //Invertir los íconos blancos a negro
+    .footer__social-icon {
+      filter: invert(1);
+    }
+
+    //El hover en tema claro
+    .footer__social-link {
+      &:hover {
+        .footer__social-icon {
+          //Devuelve el color blanco al hacer hover
+          filter: invert(0);
+        }
+      }
+    }
+  }
+}

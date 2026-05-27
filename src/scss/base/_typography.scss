@@ -1,0 +1,59 @@
+@use '../abstracts' as a;
+
+
+//Tipografía y Clases Globales
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: a.$principal-font;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: a.$ablack;
+  line-height: 1;
+}
+
+//Typografías según jerarquía y diseño
+.heading-xl {
+  font-size: clamp(3.5rem, 8vw, 6rem); //Responsivo, aprox 96px en desktop
+}
+
+.heading-l {
+  font-size: clamp(3rem, 6vw, 4.375rem); //aprox 70px en desktop
+}
+
+.heading-m {
+  font-size: clamp(2.5rem, 5vw, 3.75rem); //aprox 60px
+}
+
+.heading-s {
+  font-size: clamp(2rem, 4vw, 2.25rem); //aprox 36px
+}
+
+.body-m {
+  font-family: a.$secondary-font;
+  font-size: 1.375rem; //22px
+  font-weight: 300;
+  line-height: 1.6;
+  color: a.$dgray;
+}
+
+.body-s {
+  font-family: a.$secondary-font;
+  font-size: 1.125rem; //18px
+  font-weight: 300;
+  line-height: 1.6;
+  color: a.$dgray;
+}
+
+//Utilidades de color 
+.text-white {
+  color: a.$white !important;
+}
+
+//Utilidades de color 
+.text-gold {
+  color: a.$gold !important;
+}

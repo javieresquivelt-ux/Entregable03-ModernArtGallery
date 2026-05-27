@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Art Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Outfit:wght@300;400&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <!-- Home page -->
+  <div class="home">
+    <!-- Hero Section -->
+    <header class="hero">
+      <!-- Hero Image Wrapper -->
+      <div class="hero__image-wrapper">
+        <!-- Hero Image -->
+        <picture>
+          <source media="(min-width: 1024px)" srcset="./src/assets/img/hero_image@2x.png">
+          <img src="./src/assets/img/hero_image.png" alt="People admiring a modern art painting" class="hero__img">
+        </picture>
+      </div>
+      <!-- Hero Content -->
+      <div class="hero__content">
+        <!-- Hero Title -->
+        <h1 class="hero__title heading-xl">Modern<br>Art Gallery</h1>
+        <!-- Hero Body -->
+        <div class="hero__body">
+          <!-- Hero Text -->
+          <p class="hero__text body-m">
+            The arts in the collection of the Modern Art Gallery all started from a spark of inspiration. Will these
+            pieces inspire you? Visit us and find out.
+          </p>
+          <!-- Hero Button -->
+          <a href="location.html" class="btn">
+            <span class="btn__text">Our Location</span>
+            <span class="btn__icon"></span>
+          </a>
+        </div>
+      </div>
+    </header>
+    <!-- Gallery Section -->
+    <section class="gallery">
+      <!-- Gallery Grid Container -->
+      <div class="container gallery__grid">
+        <!-- Gallery Item 1 -->
+        <div class="gallery__item gallery__item--img1">
+          <img src="./src/assets/img/gallery1.png" alt="Gallery room view" class="gallery__img">
+        </div>
+        <!-- Gallery Item 2 -->
+        <div class="gallery__item gallery__item--text-light">
+          <h2 class="gallery__title">Your Day<br>at the Gallery</h2>
+          <p class="body-m">
+            Wander through our distinct collections and find new insights about our artists. Dive into the details of
+            their creative process.
+          </p>
+        </div>
+        <!-- Gallery Item 3 -->
+        <div class="gallery__item gallery__item--img2">
+          <img src="./src/assets/img/gallery2.png" alt="Gallery art piece 1" class="gallery__img">
+        </div>
+        <!-- Gallery Item 4 -->
+        <div class="gallery__item gallery__item--img3">
+          <img src="./src/assets/img/gallery3.png" alt="Gallery art piece 2" class="gallery__img">
+        </div>
+        <!-- Gallery Item 5 -->
+        <div class="gallery__item gallery__item--text-dark">
+          <h2 class="gallery__title text-white">COME & BE<br>INSPIRED</h2>
+          <p class="body-m text-white">
+            We’re excited to welcome you to our gallery and see how our collections influence you.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__container">
+      <!-- Footer Logo -->
+      <a href="#" class="footer__logo">
+        <h2 class="heading-s">MODERN<br>ART GALLERY</h2>
+      </a>
+      <!-- Footer Text -->
+      <p class="footer__text body-m">
+        The Modern Art Gallery is free to all visitors
+        and open seven days a week from 8am to
+        9pm. Find us at 99 King Street, Newport,
+        USA.
+      </p>
+      <!-- Footer Social Icons -->
+      <ul class="footer__social">
+        <li class="footer__social-item">
+          <a href="#" class="footer__social-link" aria-label="Facebook">
+            <img src="./src/assets/icon/face_icon.svg" alt="" class="footer__social-icon">
+          </a>
+        </li>
+        <li class="footer__social-item">
+          <a href="#" class="footer__social-link" aria-label="Instagram">
+            <img src="./src/assets/icon/insta_icon.svg" alt="" class="footer__social-icon">
+          </a>
+        </li>
+        <li class="footer__social-item">
+          <a href="#" class="footer__social-link" aria-label="Twitter">
+            <img src="./src/assets/icon/x_icon.svg" alt="" class="footer__social-icon">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

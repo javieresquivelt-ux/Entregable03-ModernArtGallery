@@ -1,0 +1,156 @@
+@use '../abstracts' as a;
+
+//Pagina Location (Mobile First)
+.location-page {
+  background-color: a.$ablack;
+}
+
+//Map Location
+.location-map {
+  position: relative;
+  width: 100%;
+
+  &__btn-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+
+    //Para asegurar que el botón pegue a los bordes sin márgenes extras
+    .btn {
+      margin: 0;
+    }
+  }
+
+  &__image {
+    position: relative;
+    width: 100%;
+    height: 550px; //Altura base para móviles
+    overflow: hidden;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__marker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 66px; //Tamaño según proporción
+    height: auto;
+    z-index: 2;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+
+    //Efecto hover: escala y sombra dorada
+    &:hover {
+      transform: translate(-50%, -50%) scale(1.25);
+      filter: drop-shadow(0 0 12px a.$gold);
+    }
+
+    //Animación de pulso continua para atraer la atención
+    animation: marker-pulse 2s ease-in-out infinite;
+  }
+
+  //Map Location (Tablet)
+  @include a.breakpoint(tablet) {
+    &__image {
+      height: 600px; //Aumentamos la altura del mapa
+    }
+  }
+
+  //Map Location (Desktop)
+  @include a.breakpoint(desktop) {
+    &__btn-wrapper {
+      //En desktop panorámico, el botón se alinea al inicio del contenedor (1110px)
+      left: calc((100vw - 1110px) / 2);
+    }
+  }
+}
+
+//Animación pulso del marcador
+@keyframes marker-pulse {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1); //Escala normal
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.1); //Escala 1.1
+  }
+}
+
+//Details Section
+.location-details {
+  background-color: a.$ablack;
+  padding: 48px 0;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__address-title {
+    margin: 0;
+  }
+
+  &__address {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  &__desc {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  //Details Section (Tablet)
+  @include a.breakpoint(tablet) {
+    padding: 88px 0;
+
+    &__container {
+      flex-direction: row; //Pasa a formato de 2 columnas
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 68px; //Separación entre título y bloque de texto
+    }
+
+    &__title {
+      flex-shrink: 0;
+      width: 35%;
+    }
+
+    &__content {
+      width: 65%;
+      max-width: 540px; //Limita el ancho del texto de la derecha
+    }
+  }
+
+  @include a.breakpoint(desktop) {
+    padding: 104px 0;
+
+    &__title {
+      width: 350px; //Ancho fijo para alinear perfectamente con grillas de otros elementos
+    }
+
+    &__content {
+      gap: 32px;
+    }
+  }
+}

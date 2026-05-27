@@ -1,0 +1,199 @@
+@use '../abstracts' as a;
+
+//Sección Gallery Section
+.gallery {
+  padding: 120px 0;
+
+  //Gallery Grid
+  &__grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+
+  //Gallery Title
+  &__title {
+    font-size: clamp(3.2rem, 6.5vw, 5.5rem);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  //Gallery Items
+  &__item {
+    &--text-light {
+      background-color: a.$white;
+      padding: 48px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    &--text-dark {
+      background-color: a.$ablack;
+      padding: 48px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    &--img1 {
+      height: 330px; //Alto imagen 1 móvil
+
+      @include a.breakpoint(tablet) {
+        height: 100%; //Alto imagen 1 tablet
+        max-height: 550px;
+      }
+    }
+
+    &--img2 {
+      height: 450px; //Alto imagen 2
+
+      @include a.breakpoint(tablet) {
+        height: auto; //Restaura el comportamiento natural para el Grid
+      }
+    }
+
+    &--img3 {
+      height: 350px; //Alto imagen 3
+
+      @include a.breakpoint(tablet) {
+        height: 100%; //Para que llene la fila
+        min-height: 320px; //Altura similar a text-dark
+      }
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  //Tablet (780px)
+  @include a.breakpoint(tablet) {
+    &__grid {
+      grid-template-columns: repeat(10, 1fr); //Grilla flexible de 10 cols
+      gap: 20px;
+    }
+
+    &__item {
+      &--img1 {
+        grid-column: 5 / 11; //Imagen 1 más ancha (6 cols)
+        grid-row: 1 / 3; //Abarca 3 filas
+        overflow: hidden; //Zoom no se desborde del contenedor
+
+        .gallery__img {
+          object-position: 30% center;
+          transform: scale(1.1); //Efecto zoom estático
+        }
+      }
+
+      &--text-light {
+        grid-column: 1 / 5; //Texto a la izquierda (4 cols)
+        grid-row: 1 / 2; //Abarca 2 filas
+        padding: 40px 20px; //Padding para que quepa la fuente
+      }
+
+      &--img2 {
+        grid-column: 1 / 7; //Imagen 2 más ancha a la izquierda (6 cols)
+        grid-row: 3 / 5;
+      }
+
+      &--img3 {
+        grid-column: 7 / 11; //Imagen 3 a la derecha (4 cols)
+        grid-row: 3 / 4;
+      }
+
+      &--text-dark {
+        grid-column: 7 / 11; //Texto oscuro a la derecha (4 cols)
+        grid-row: 4 / 5;
+        padding: 40px;
+
+        .gallery__title {
+          font-size: 2.8rem; //Achicamos el título
+        }
+
+        p {
+          font-size: 0.95rem; //Achicamos un poco el texto
+        }
+      }
+    }
+  }
+
+  // Desktop (1200px)
+  @include a.breakpoint(desktop) {
+    &__grid {
+      grid-template-columns: 350px 125px 160px 30px 445px;
+      grid-template-rows: 400px 313px 370px;
+      column-gap: 0;
+      row-gap: 30px;
+    }
+
+    &__item {
+      &--text-light {
+        grid-column: 1 / 2;
+        grid-row: 1 / 2;
+        padding: 0;
+        padding-top: 64px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 32px;
+        background-color: transparent;
+
+        .gallery__title {
+          font-size: 3.75rem;
+          line-height: 1;
+          margin-bottom: 0;
+        }
+
+        .body-m {
+          font-size: 1.125rem;
+          line-height: 1.6;
+        }
+      }
+
+      &--img1 {
+        grid-column: 3 / 6;
+        grid-row: 1 / 2;
+        height: 400px;
+      }
+
+      &--img2 {
+        grid-column: 1 / 4;
+        grid-row: 2 / 4;
+        height: 713px;
+      }
+
+      &--img3 {
+        grid-column: 5 / 6;
+        grid-row: 2 / 3;
+        height: 313px;
+      }
+
+      &--text-dark {
+        grid-column: 5 / 6;
+        grid-row: 3 / 4;
+        height: 370px;
+        padding: 64px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 24px;
+
+        .gallery__title {
+          font-size: 3.75rem;
+          line-height: 1;
+        }
+
+        .body-m {
+          font-size: 1.125rem;
+          line-height: 1.6;
+        }
+      }
+    }
+  }
+}

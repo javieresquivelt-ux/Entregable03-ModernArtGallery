@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Fondo con el color base oscuro del proyecto ($ablack: #151515) -->
+  <rect width="100" height="100" fill="#151515" />
+  
+  <!-- Inicial 'M' de Modern Art Gallery estilizada y gruesa -->
+  <!-- Utiliza el color dorado característico ($gold: #D5966C) -->
+  <path 
+    d="M 20 80 V 30 L 50 60 L 80 30 V 80" 
+    fill="none" 
+    stroke="#D5966C" 
+    stroke-width="14" 
+    stroke-linejoin="miter" 
+    stroke-linecap="square" 
+  />
+</svg>

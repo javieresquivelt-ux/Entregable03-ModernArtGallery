@@ -1,0 +1,65 @@
+@use '../abstracts' as a;
+
+//Botones Reutilizables
+.btn {
+  display: inline-flex;
+  align-items: stretch; //Permite que ambos hijos tengan exactamente la misma altura
+  font-family: a.$principal-font;
+  font-weight: 700;
+  font-size: 1.25rem; //20px
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: a.$ablack;
+  color: a.$white;
+
+  &__text {
+    display: flex;
+    align-items: center;
+    padding: 1.4em 2.5em; //Respiración generosa 
+    position: relative;
+    z-index: 2;
+    transition: background-color 0.3s ease;
+  }
+
+  &__icon {
+    background-color: a.$gold;
+    width: 4em; //Garantiza un cuadrado casi perfecto basado en el alto del texto
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease;
+
+    //Flecha CSS
+    &::after {
+      content: '';
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-top: 2px solid a.$white;
+      border-right: 2px solid a.$white;
+      transform: rotate(45deg);
+    }
+  }
+
+  //Efecto Hover según requerimientos visuales (invierte colores)
+  &:hover {
+    background-color: a.$gold; //Todo el botón se vuelve gold o el texto también cambia
+
+    .btn__icon {
+      background-color: a.$ablack;
+    }
+  }
+
+  //Modificador para el botón "Back to Home" que tiene la flecha invertida
+  &--back {
+    flex-direction: row-reverse;
+
+    .btn__icon {
+      &::after {
+        transform: rotate(-135deg); //Flecha hacia la izquierda
+      }
+    }
+  }
+}

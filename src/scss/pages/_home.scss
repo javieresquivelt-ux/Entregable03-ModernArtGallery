@@ -1,0 +1,15 @@
+@use '../abstracts' as a;
+
+//Estilos para la página de inicio (Home)
+.home {
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  background-color: a.$white;
+
+  //En pantallas ultra-anchas (1400px+), centramos el layout general a un ancho máximo de 1440px
+  @include a.breakpoint(desktop-xl) {
+    max-width: 1440px;
+    box-shadow: 0 0 50px rgba(a.$ablack, 0.05); //Sombra sutil para enmarcar el diseño en pantallas ultra-anchas
+  }
+}
